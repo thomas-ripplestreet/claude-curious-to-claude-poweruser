@@ -15,17 +15,17 @@ python3 -m venv .venv
 
 ## Updating the site
 
-Copy the new .md file over then:
+Copy the new .md file into `src/` then:
 
 ```bash
 ./update-site.sh
 ```
 
 This will:
-1. Copy all course files into `docs/`, converting Obsidian wiki links to standard links
+1. Copy all course files from `src/` into `docs/`, converting Obsidian wiki links to standard links
 2. Rebuild the static site into `site/`
 
-Then upload the contents of `site/` to SharePoint.
+The site is deployed automatically via GitHub Pages on push to `main`.
 
 ## Previewing locally
 
@@ -38,15 +38,15 @@ Open `http://localhost:8000` in your browser.
 ## Project structure
 
 ```
-├── *.md                   Course source files (edit these in Obsidian)
+├── src/                   Course source files (edit these in Obsidian)
 ├── mkdocs.yml             Site configuration and navigation
 ├── build.py               Conversion and build script
 ├── update-site.sh         One-command rebuild (runs build.py)
-├── overrides/
-│   └── partials/
-│       └── tabs-item.html  Custom template for tab bar dropdowns
+├── overrides/             Custom templates and meta tags
 ├── docs/                  Generated — do not edit directly
-└── site/                  Generated — upload this to SharePoint
+│   ├── stylesheets/       Site styles (edit these)
+│   └── robots.txt         Search engine blocking
+└── site/                  Generated — deployed to GitHub Pages
 ```
 
 ## Editing styles
@@ -55,6 +55,6 @@ Edit `docs/stylesheets/extra.css` — **not** `site/stylesheets/extra.css`. The 
 
 ## Adding or renaming pages
 
-1. Add/rename the `.md` file in the course root
+1. Add/rename the `.md` file in `src/`
 2. Update the `nav:` section in `mkdocs.yml`
 3. Run `./update-site.sh`
