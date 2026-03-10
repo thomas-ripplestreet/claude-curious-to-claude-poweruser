@@ -1,6 +1,11 @@
 {% macro render_content(nav_item, ref) %}
   {% set ref = ref or nav_item %}
-  {{ ref.title }}
+  {% if "Module" in ref.title and ": " in ref.title %}
+    {% set parts = ref.title.split(": ", 1) %}
+    {{ parts[0] }}:<br>{{ parts[1] }}
+  {% else %}
+    {{ ref.title }}
+  {% endif %}
 {% endmacro %}
 {% macro render(nav_item, ref) %}
   {% set ref = ref or nav_item %}

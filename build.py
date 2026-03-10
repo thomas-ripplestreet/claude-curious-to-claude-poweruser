@@ -100,7 +100,7 @@ def main():
         print("mkdocs build failed.", file=sys.stderr)
         sys.exit(1)
 
-    print("\nDone! Upload the 'site/' folder contents to SharePoint.")
+    print("\nDone! Push to github to make the changes live! Or inspect them first by launching site/index.html")
 
 
 if __name__ == "__main__":
