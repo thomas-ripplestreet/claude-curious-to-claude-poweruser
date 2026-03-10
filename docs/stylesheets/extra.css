@@ -1,0 +1,96 @@
+:root {
+  --md-primary-fg-color: #CC785C;
+  --md-primary-fg-color--light: #E8956D;
+  --md-primary-fg-color--dark: #A85C3D;
+  --md-accent-fg-color: #CC785C;
+}
+
+/* ── Left sidebar: hide page list, show only integrated TOC ── */
+
+/* Hide the module title label ("Module 0: Get Your Bearings") */
+.md-sidebar--primary .md-nav[data-md-level="1"] > label.md-nav__title {
+  display: none;
+}
+
+/* Hide non-active page items from the left sidebar */
+.md-sidebar--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item:not(.md-nav__item--active) {
+  display: none;
+}
+
+/* Hide the active page's own link text and toggle label,
+   leaving only the nested TOC (md-nav--secondary) visible */
+.md-sidebar--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--active > a.md-nav__link,
+.md-sidebar--primary .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--active > label.md-nav__link {
+  display: none;
+}
+
+/* ── Tab bar: allow overflow so dropdowns aren't clipped, allow wrapping ── */
+
+.md-tabs {
+  overflow: visible;
+  height: auto;
+}
+
+.md-tabs__list {
+  contain: none;        /* removes paint containment that clips dropdowns */
+  overflow: visible;
+  white-space: normal;
+}
+
+/* Each tab takes an equal share of the row and wraps its text internally */
+.md-tabs__item {
+  flex: 1;
+  text-align: center;
+  height: auto;
+}
+
+.md-tabs__link {
+  white-space: normal;
+  line-height: 1.2;
+  margin-top: 0;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  justify-content: center;
+}
+
+/* ── Tab bar dropdown menus ── */
+
+.md-tabs__item--has-dropdown {
+  position: relative;
+}
+
+.md-tabs__dropdown-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background-color: var(--md-primary-fg-color--dark);
+  min-width: 220px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 4px 4px;
+  z-index: 100;
+  text-align: left;
+}
+
+.md-tabs__item--has-dropdown:hover .md-tabs__dropdown-list {
+  display: block;
+}
+
+.md-tabs__dropdown-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.md-tabs__dropdown-link:hover,
+.md-tabs__dropdown-link--active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}

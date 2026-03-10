@@ -1,0 +1,72 @@
+site_name: From Claude Curious to Claude Power User
+site_description: A guided course for people who already love Claude
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+
+theme:
+  name: material
+  custom_dir: overrides
+  palette:
+    primary: custom
+    accent: custom
+  font:
+    text: Inter
+    code: Roboto Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - toc.integrate
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - tables
+  - fenced_code
+  - attr_list
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - "Module 0: Get Your Bearings":
+    - "0.1 Welcome": 0.1-welcome.md
+    - "0.2 The Claude Landscape": 0.2-landscape.md
+    - "0.3 How Claude Works": 0.3-how-claude-thinks.md
+    - "0.4 Prompting Craft": 0.4-prompting-craft.md
+  - "Module 1: Instant Wins":
+    - "1.1 Custom Instructions": 1.1-custom-instructions.md
+    - "1.2 Memory": 1.2-memory.md
+  - "Module 2: Organize Your Work":
+    - "2.1 Projects": 2.1-projects.md
+  - "Module 3: Teach Claude Your Workflows":
+    - "3.1 Skills": 3.1-skills.md
+  - "Module 4: Connect Claude to the World":
+    - "4.1 MCP Servers": 4.1-mcp-servers.md
+  - "Module 5: Claude Code (for devs)":
+    - "5.1 CLAUDE.md": 5.1-claudemd.md
+    - "5.2 Hooks": 5.2-hooks.md
+    - "5.3 Subagents": 5.3-subagents.md
+    - "5.4 Slash Commands": 5.4-slash-commands.md
+    - "5.5 Built-in Slash Commands": 5.5-claude-code-slash-commands.md
+    - "5.6 Plugins": 5.6-plugins.md
+  - "Module 6: Keep It Together":
+    - "6.1 Organizing Your Setup": 6.1-organizing-your-claude-setup.md
+  - Extras:
+    - "Extension Guide": 12a-claude-extension-guide.md
+    - "Config Reference": 12b-claude-ecosystem-and-config-files.md
+    - "Cheat Sheet": 12c-claude-cheat-sheet.md
