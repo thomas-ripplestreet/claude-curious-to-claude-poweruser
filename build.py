@@ -16,6 +16,7 @@ COURSE_DIR = Path(__file__).parent
 SRC_DIR = COURSE_DIR / "src"
 DOCS_DIR = COURSE_DIR / "docs"
 VENV_MKDOCS = COURSE_DIR / ".venv" / "bin" / "mkdocs"
+MKDOCS = str(VENV_MKDOCS) if VENV_MKDOCS.exists() else "mkdocs"
 
 
 def convert_wiki_links(content: str, src_name: str) -> str:
@@ -91,7 +92,7 @@ def main():
     # Run mkdocs build
     print("\nRunning mkdocs build...")
     result = subprocess.run(
-        [str(VENV_MKDOCS), "build", "--clean"],
+        [MKDOCS, "build", "--clean"],
         cwd=str(COURSE_DIR),
         capture_output=False,
     )
