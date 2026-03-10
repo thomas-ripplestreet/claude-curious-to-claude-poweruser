@@ -13,10 +13,9 @@ import sys
 from pathlib import Path
 
 COURSE_DIR = Path(__file__).parent
+SRC_DIR = COURSE_DIR / "src"
 DOCS_DIR = COURSE_DIR / "docs"
 VENV_MKDOCS = COURSE_DIR / ".venv" / "bin" / "mkdocs"
-
-SKIP_FILES = {"CLAUDE.md"}
 
 
 def convert_wiki_links(content: str, src_name: str) -> str:
@@ -82,9 +81,7 @@ def main():
         f.unlink()
 
     # Copy and convert each markdown file
-    for src in sorted(COURSE_DIR.glob("*.md")):
-        if src.name in SKIP_FILES:
-            continue
+    for src in sorted(SRC_DIR.glob("*.md")):
 
         dest_name = "index.md" if src.name == "0.0-course-index.md" else src.name
         dest = DOCS_DIR / dest_name
